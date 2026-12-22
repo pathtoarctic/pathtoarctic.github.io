@@ -1,0 +1,65 @@
+/* 밤: 노래 막대의 NIGHT를 누르면 <html data-night>. 짜임·글꼴·움직임은 그대로 두고 색만 밤 색으로.
+   낮의 하양·파랑을 뒤집어 짙은 남색 바탕에 옅은 파랑·하양 글자. 창밖 그림(캔버스)은 scene.js의 밤 색으로 다시 그린다.
+   SANTA·VERONICA 카드는 원래 색 그대로 */
+:root[data-night]{--ink:#c9d6f0;color-scheme:dark;
+  --glow:0 0 3px rgba(255,255,255,.5),0 0 12px rgba(150,180,240,.5),0 0 28px rgba(80,120,220,.45)}
+:root[data-night] body{background:#1f3058}
+
+/* 우표: 달빛에 조금 어둡게 */
+:root[data-night] .st{filter:brightness(.74) saturate(.95) drop-shadow(0 1.5px 1.5px rgba(0,0,0,.3)) drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+:root[data-night] .env-st{filter:brightness(.74) saturate(.95)}
+:root[data-night] .postmark{color:#16223d;opacity:.55}
+
+/* 방(엽서): 짙은 남색 종이, 옅은 글자 */
+:root[data-night] .room::backdrop{background:rgba(10,18,38,.5)}
+:root[data-night] .rm-paper{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .84 0 0 0 0 .96 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg transform='translate(26 30) rotate(8) scale(1.1)'%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(4,10,26,.32)' transform='translate(.7 .8)'/%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(190,206,238,.12)'/%3E%3C/g%3E%3Cg transform='translate(98 18) rotate(-14) scale(0.7)'%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(4,10,26,.32)' transform='translate(.7 .8)'/%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(190,206,238,.12)'/%3E%3C/g%3E%3Cg transform='translate(70 78) rotate(22) scale(1.3)'%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(4,10,26,.32)' transform='translate(.7 .8)'/%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(190,206,238,.12)'/%3E%3C/g%3E%3Cg transform='translate(128 104) rotate(4) scale(0.85)'%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(4,10,26,.32)' transform='translate(.7 .8)'/%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(190,206,238,.12)'/%3E%3C/g%3E%3Cg transform='translate(22 118) rotate(-20) scale(0.75)'%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(4,10,26,.32)' transform='translate(.7 .8)'/%3E%3Cpath d='M0-7C.5-1.2 1.2-.5 7 0 1.2.5.5 1.2 0 7-.5 1.2-1.2.5-7 0-1.2-.5-.5-1.2 0-7Z' fill='rgba(190,206,238,.12)'/%3E%3C/g%3E%3C/svg%3E"),#1c2947;background-size:180px,150px,auto;
+  box-shadow:0 1px 1px rgba(0,0,0,.3),0 3px 8px rgba(0,0,0,.25),0 26px 60px rgba(0,0,0,.45);
+  --text:#dfe6f5;--mid:#8ea1c9;--line:rgba(201,214,240,.2);--code:#2a3b62}
+:root[data-night] .rm-tape{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .84 0 0 0 0 .96 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),rgba(190,206,238,.3);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+:root[data-night] .rm-x{background:#24345a;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+:root[data-night] .rm-in{scrollbar-color:rgba(201,214,240,.25) transparent}
+:root[data-night] .rm-h{text-shadow:0 1px 0 rgba(0,0,0,.4),0 -1px 0 rgba(255,255,255,.06)}
+:root[data-night] .pc-tag{color:#16223d}
+
+/* about 포스터 */
+:root[data-night] .po-paper{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .84 0 0 0 0 .96 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),#1a2645}
+:root[data-night] .po{--pb:#9db4ea}
+:root[data-night] .po-big{mix-blend-mode:normal}
+:root[data-night] .po-im{mix-blend-mode:normal;filter:brightness(.92)}
+:root[data-night] .po-script{text-shadow:0 1px 0 rgba(0,0,0,.4)}
+:root[data-night] .po-blank{background:#26375e}
+
+/* gallery: 목록에선 짙은 파랑에 잠긴 빛 */
+:root[data-night] .gal li{background:#24355c}
+:root[data-night] .gal li::after{background:#4a68a8;mix-blend-mode:multiply;opacity:.75}
+
+/* banner */
+:root[data-night] .bn-me{background:#24355c}
+
+/* letters */
+:root[data-night] .lt-seal input{accent-color:#9db4ea}
+:root[data-night] .lt-go{color:#16223d}
+:root[data-night] .lt-go:hover{background:#e3eaf7}
+:root[data-night] .env{background:#24365e;box-shadow:0 1px 1px rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.28)}
+/* SANTA의 편지는 밤엔 거꾸로: 옅은 봉투에 짙은 글씨 */
+:root[data-night] .env.pinned{background:#c9d6f0;border-color:#c9d6f0;--line:rgba(22,34,61,.3)}
+:root[data-night] .env.pinned .env-to{color:rgba(22,34,61,.7)}
+:root[data-night] .env.pinned .env-n{color:#16223d}
+:root[data-night] .env.pinned .env-pm{color:#16223d;opacity:.5}
+:root[data-night] .lt-read::backdrop{background:rgba(6,12,28,.5)}
+:root[data-night] .lt-sheet{background:#1f2e52;box-shadow:0 22px 60px rgba(0,0,0,.5);--text:#dfe6f5;--mid:#8ea1c9;--line:rgba(201,214,240,.2)}
+
+/* 강아지 상태창: 김 서린 남색 유리 */
+:root[data-night] .pet{--dim:#8ea1c9;
+  background:linear-gradient(180deg,rgba(34,50,88,.93),rgba(24,36,66,.93));border-color:rgba(201,214,240,.6);
+  box-shadow:inset 0 0 0 3px rgba(26,39,70,.95),inset 0 0 0 4px rgba(201,214,240,.2),0 12px 30px rgba(0,0,0,.4)}
+:root[data-night] .pet-hd{border-bottom-color:rgba(201,214,240,.25)}
+:root[data-night] .pet-n{text-shadow:2px 2px 0 rgba(70,100,170,.7)}
+:root[data-night] .pet-st .bar{background:rgba(201,214,240,.14)}
+:root[data-night] .pet-st [data-q=love] .bar i{background:#9db4ea}
+:root[data-night] .pet-st [data-q=guide] .bar i{background:#6f8fd6}
+:root[data-night] .pet-log{background:rgba(8,16,36,.4);border-color:rgba(201,214,240,.2)}
+:root[data-night] .pet-say{color:#dfe6f5}
+:root[data-night] .pet-sys{color:#9db4ea}
+:root[data-night] .pet-do button{border-color:rgba(201,214,240,.6);background:rgba(255,255,255,.06)}
+:root[data-night] .pet-do button:hover,:root[data-night] .pet-do button:focus-visible{color:#16223d}

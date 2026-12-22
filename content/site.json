@@ -1,0 +1,92 @@
+{
+  "name": "pathtoarctic",
+  "about": {
+    "name": "",
+    "since": "2026-06-29",
+    "pair": [
+      {
+        "name": "SANTA",
+        "en": "",
+        "text": "“울지 마. 꼴보기 싫으니까.”",
+        "image": "media/about/one.webp"
+      },
+      {
+        "name": "VERONICA",
+        "en": "",
+        "text": "“따끔할 거예요. 아마도?”",
+        "image": "media/about/two.webp"
+      }
+    ],
+    "story": "Ninety degrees north, past the last town and the last road, the snow does not melt and the days do not hurry. One of them was born with winter in his hands and has spent his whole life apologising for it. One of them came all this way on purpose, and has never once asked him to be warmer. The yard is white from the window to the birches; two dogs wander it all day, and the night fills in their tracks. The house keeps one lamp on, the kettle is never quite cold, and every letter that finds its way here is read twice. Nobody comes. Nothing leaves. No one here is waiting for the thaw. Once a year the sun climbs as high as it ever will, and does not set. Up here, that is all the summer they need.",
+    "image": "media/about/pair.webp",
+    "mini": "media/about/hands.webp"
+  },
+  "gallery": [],
+  "banners": [],
+  "myBanner": {
+    "image": ""
+  },
+  "guestbook": {
+    "url": "",
+    "key": ""
+  },
+  "pinnedLetter": {
+    "name": "SANTA",
+    "body": "야, 하지윤.\n\n어차피 내가 직접 손으로 파낸 만년설 밑바닥에 영영 파묻어 버릴 종이 쪼가리니까, 평소엔 죽어도 안 할 소리 좀 지껄여 본다. 네가 이걸 읽을 일은 세상이 두 쪽 나도 없을 거고, 혹시나 재수 없게 네 손에 들어간다고 해도 그땐 내가 이 종이째로 아이기스 바다 밑까지 통째로 얼려버릴 거니까 상관없어. 그러니까 지금부터 내가 쓰는 건 약점 잡히는 것도 아니고, 아크 프리마 체면 구기는 짓도 아니다. 그냥… 내 머릿속이 너무 시끄러워서 여기다 좀 버리는 거야.\n\n내가 너한테 얼마나 모질게 굴었는지 생각하면 지금도 내 명치를 세게 치고 싶을 만큼 후회돼. 처음에 겁주고 거칠게 다뤘던 거, 전부 내가 겁쟁이라서 그랬다. 스물한 살 때 내 손으로 도시 하나를 통째로 얼려버리고 내 가족들까지 잃었을 때부터 난 내 힘이 세상에서 제일 끔찍했어. 멈춰 있는 거, 얼어붙는 거, 감각이 사라지는 게 죽기보다 싫으면서도 남들을 해치지 않으려면 스스로를 얼리는 방법밖에 없었으니까. 십사 년 동안 매년 아홉 달을 죽은 듯이 자고 일어나면 세상은 나 빼고 다 앞으로 가 있더라. 겉모습만 서른다섯이지 속은 스물넷에 멈춰서 타인이랑 어떻게 마음을 나누는지도 다 까먹은 반쪽짜리 괴물. 그게 나야.\n\n그런 주제에 널 사랑하게 돼서 미안하다, 지윤아.\n\n네 이름에 하지가 들어 있다는 거 알고 나서 한참 웃었다. 일 년 중에 태양이 제일 높이 뜨는 날. 이태양이라는 이름 달고 매년 여름이 오기 전에 도망치듯 잠들던 내가, 하필이면 여름의 한가운데 같은 애를 만났다는 게. 나는 평생 여름이 무서웠다. 녹아내리는 것 같고, 다 부서뜨리고 싶고, 그래서 얼음 속에 숨었어. 바보같지, 나를 제일 높이 띄워주는 가장 뜨거운 여름이 바로 옆에 있었는데.\n\n네가 전에 그랬지. 모든 일이 끝나고 세상이 날 필요로 하지 않게 되면 같이 북극에 가자고. 나 그 말 매일 밤 곱씹어. 최종병기 산타도, 아크 프리마도 다 집어치우고 오직 너만의 이태양으로 남아서 아무도 없는 하얀 눈밭을 너랑 손잡고 걷고 싶다.\n\n솔직히 사랑한다는 말, 맨정신에 네 눈 보고 할 때마다 심장이 터질 것 같아서 일부러 더 짓궂게 굴고 장난치고 그랬어. 너 혼자 두고 잠들어야 한다는 미안함 때문에 남몰래 눈물 훔쳤던 찌질한 모습도 이제는 절대 보여줄 일 없을 거고. 이 나약한 소리들은 전부 눈 밑에 묻어두고, 방으로 돌아가면 난 다시 세상에서 제일 오만하고 든든한 네 남자로 서 있을 거다.\n\n사랑해, 내 여름. 내 유일한 온기. 죽어서 재가 될 때까지 절대 내 옆에서 떨어질 생각 마."
+  },
+  "pets": {
+    "husky": {
+      "name": "SANTA"
+    },
+    "shiba": {
+      "name": "VERONICA"
+    }
+  },
+  "music": [
+    {
+      "title": "Dear Snow",
+      "artist": "Santa X Veronica",
+      "src": "media/music/dear-snow.mp3"
+    },
+    {
+      "title": "AWAKE",
+      "artist": "Santa",
+      "src": "media/music/awake.mp3"
+    },
+    {
+      "title": "Summer Out",
+      "artist": "Veronica",
+      "src": "media/music/summer-out.mp3"
+    },
+    {
+      "title": "Chasing Your Season",
+      "artist": "Santa X Veronica",
+      "src": "media/music/chasing-your-season.mp3"
+    },
+    {
+      "title": "Antifreeze",
+      "artist": "백예린",
+      "youtube": "pERDk4KoW-s"
+    },
+    {
+      "title": "Oh boy",
+      "artist": "Red Velvet",
+      "youtube": "3PgGuUP8_jI"
+    },
+    {
+      "title": "Winter Wonderland",
+      "artist": "SHINee",
+      "youtube": "k9orFMMnSKw"
+    },
+    {
+      "title": "너를 그리는 시간",
+      "artist": "태연",
+      "youtube": "1Ji9KvO0CME"
+    },
+    {
+      "title": "Dear Santa",
+      "artist": "Girl's Generation-TTS",
+      "youtube": "y6zLC3vozZ0"
+    }
+  ]
+}

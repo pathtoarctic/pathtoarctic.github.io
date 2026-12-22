@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pathtoarctic</title>
+<meta name="description" content="pathtoarctic">
+<meta name="theme-color" content="#e3e9f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Fraunces:opsz,wght@144,400..700&family=Gowun+Batang:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/night.css">
+<!-- 밤으로 골라 뒀으면 첫 칠부터 밤 색으로(깜빡임 없이) -->
+<script>try{if(JSON.parse(localStorage.getItem('pa-night')))document.documentElement.setAttribute('data-night','')}catch(e){}</script>
+</head>
+<body>
+<!-- 첫 화면: 2층 창 여섯 칸 너머로 약간 비스듬히 내려다본 눈 마당. 자작나무 한 그루와 그 그림자, 창 밖 나무들의 그림자, 아래엔 집 그림자.
+     그림 결은 납작한 색 면과 부드러운 붓 자국, 흰 점. 유리엔 김이 서렸고, 오른쪽 아래 칸엔 손가락으로 낙서할 수 있다.
+     메뉴는 유리에 붙인 우표 한 장, 누르면 우표 묶음이 펼쳐진다. 색은 하양과 파랑 계열만 -->
+<canvas class="scene" aria-hidden="true"></canvas>
+<!-- 눈밭을 누르면 달려오는 두 마리(검은 허스키, 검은 시바). 지나간 자리엔 발자국이 남았다가 천천히 사라진다 -->
+<canvas class="dogs" aria-hidden="true"></canvas>
+<canvas class="fall" aria-hidden="true"></canvas>
+<canvas class="frame" aria-hidden="true"></canvas>
+<canvas class="spark" aria-hidden="true"></canvas>
+
+<!-- 창 칸 자리(그리지는 않고 재기만 한다): PC는 세 칸씩 두 줄(여섯 칸), 휴대폰은 위 채광창 하나 + 아래 두 짝 -->
+<div class="window" aria-hidden="true">
+  <i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i>
+</div>
+
+<main class="home">
+  <h1 class="sr">pathtoarctic</h1>
+
+  <!-- 메뉴: 유리에 붙인 우표 한 장(소인 찍힘). 누르면 뒤에 겹쳐 있던 우표들이 펼쳐져 이어 붙은 우표 낱장이 되고, 한 장(letters)은 뜯겨 비스듬히 -->
+  <nav class="post" aria-label="menu">
+    <button type="button" class="st st-main" data-k="flake" aria-expanded="false" aria-controls="sheet">
+      <span class="paper"><b aria-hidden="true">PATH TO ARCTIC</b><em aria-hidden="true">90°</em></span><span class="sr">menu</span>
+    </button>
+    <ul class="sheet" id="sheet" inert>
+      <li class="s-log" style="--i:0"><a class="st" data-k="cabin" href="#/log"><span class="paper"><b aria-hidden="true">PATH TO ARCTIC</b><em>log</em></span></a></li>
+      <li class="s-about" style="--i:1"><a class="st" data-k="dogs" href="#/about"><span class="paper"><b aria-hidden="true">PATH TO ARCTIC</b><em>about</em></span></a></li>
+      <li class="s-gallery" style="--i:2"><a class="st" data-k="house" href="#/gallery"><span class="paper"><b aria-hidden="true">PATH TO ARCTIC</b><em>gallery</em></span></a></li>
+      <li class="s-links" style="--i:3"><a class="st" data-k="paws" href="#/banner"><span class="paper"><b aria-hidden="true">PATH TO ARCTIC</b><em>banner</em></span></a></li>
+      <li class="s-letters" style="--i:4"><a class="st" data-k="moon" href="#/letters"><span class="paper"><b aria-hidden="true">PATH TO ARCTIC</b><em>letters</em></span></a></li>
+    </ul>
+    <!-- 소인: 둘레 글자와 오늘 날짜 -->
+    <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="pm-ring" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text font-size="8.6" letter-spacing="2.4"><textPath href="#pm-ring">PATHTOARCTIC · 90°N · PATHTOARCTIC ·</textPath></text>
+      <text class="pm-d" x="60" y="58" text-anchor="middle" font-size="11" letter-spacing="1.2">DEC 18</text>
+      <text class="pm-y" x="60" y="73" text-anchor="middle" font-size="9" letter-spacing="1.6">2026</text>
+    </svg>
+  </nav>
+
+  <!-- 오른쪽 아래 칸: 김 서린 유리. 마우스를 지나가면(휴대폰은 손가락으로 문지르면) 김이 닦여 낙서가 되고, 천천히 다시 서린다 -->
+  <div class="doodle" aria-hidden="true"></div>
+
+  <!-- 노래: 글자만, 집 그림자 위. 목록은 content/site.json의 music, 틀기는 assets/js/music.js(유튜브 곡은 영상 없이 소리만) -->
+  <div class="player" role="region" aria-label="노래">
+    <span class="pl-t">Dear Snow</span>
+    <span class="pl-a">Santa X Veronica</span>
+    <span class="pl-nav"><button type="button" class="pl-prev" aria-label="이전 곡">◀◀</button><button type="button" class="pl-go" aria-label="재생">▶</button><button type="button" class="pl-next" aria-label="다음 곡">▶▶</button></span>
+    <span class="pl-line"><i></i></span><span class="pl-time">0:00</span>
+    <span class="pl-tg" role="group" aria-label="낮과 밤">
+      <button type="button" class="tg tg-day" aria-pressed="true">SNOW<span class="sr"> 낮</span></button>
+      <button type="button" class="tg tg-night" aria-pressed="false">NIGHT<span class="sr"> 밤</span></button>
+    </span>
+  </div>
+</main>
+
+<!-- about 포스터의 SANTA를 누르면 열리는 그의 소개(사용자가 준 카드 그대로, "…암묵적인 규칙."까지). 바깥을 누르거나 Esc, × 로 닫는다 -->
+<!-- 우표 낱장의 한 장을 누르면 창 위에 덮이는 종이 한 장(log, about, gallery, banner, letters). 내용은 assets/js/rooms.js가 채운다 -->
+<dialog class="room" id="room" aria-labelledby="rm-h"></dialog>
+
+<dialog class="card" id="santa" aria-label="SANTA">
+<button type="button" class="card-x" aria-label="close">×</button>
+<div style="max-width: 100%; margin: auto; background: linear-gradient(170deg, #02121d 0%, #050a14 30%, #010204 70%); font-family: 'Inter', 'Noto Sans KR', sans-serif; color: #e0f8ff; animation: fadeIn 1.2s ease-in-out; overflow: hidden; border: 1px solid rgba(100, 180, 220, 0.2); box-shadow: 0 0 80px rgba(30, 70, 120, 0.2), inset 0 0 25px rgba(5, 8, 20, 0.5);">
+    <div style="height: 600px; background: url('https://cdn.caveduck.io/cdn-cgi/image/anim=true,dpr=2,f=auto,w=800/charim/1a216443-1d50-4708-a7d7-0e8bf0a70a53?v=17631478130000') no-repeat center 40% / cover; position: relative; border-bottom: 3px solid #010404; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 100%; background: linear-gradient(to top, #010404 15%, rgba(1, 4, 4, 0.45) 50%, transparent 100%); z-index: 1;"></div>
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 25%, transparent 55%, rgba(0,0,0,0.4) 85%); z-index: 1;"></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; padding: 30px 35px; gap: 15px; z-index: 2;">
+            <span style="display: inline-block; background: #0070a0; border: 2px solid #a0e0ff; border-radius: 5px; padding: 10px 20px; font-size: 14px; font-weight: 900; color: #ffffff; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 0 8px #a0e0ff, 0 0 15px #a0e0ff; box-shadow: 0 0 20px rgba(160,224,255,0.5), inset 0 0 10px rgba(0,112,160,0.8); animation: wobble 2.5s ease-in-out 1s infinite; flex-shrink: 0;">[ LETHAL-CLASS ]</span>
+        </div>
+        <div style="text-align: center; z-index: 2; animation: zoomIn 1.5s cubic-bezier(0.165, 0.84, 0.44, 1); padding-bottom: 55px;">
+            <p style="margin: 0; font-family: 'Noto Sans KR', sans-serif; font-size: 95px; font-weight: 400; color: #ffffff; line-height: 1; text-shadow: 0 0 15px rgba(150, 230, 255, 0.5), 0 0 40px rgba(150, 230, 255, 0.3), 3px 4px 8px rgba(0,0,0,0.7); letter-spacing: 5px; text-transform: uppercase;">SANTA</p>
+            <p style="margin: 15px 0 0 0; font-family: 'Noto Sans KR', sans-serif; font-size: 17px; color: #a0d8ff; letter-spacing: 7px; text-transform: uppercase; font-weight: 600;">CODE NAME: 산타 // DESIGNATION: ARCH-PRIMA</p>
+        </div>
+    </div>
+    <div style="background: #010407; padding: 50px 35px 40px 35px;">
+        <div style="text-align: center; margin-bottom: 50px; padding-bottom: 40px; border-bottom: 1px solid rgba(100, 180, 220, 0.25);">
+            <p style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 26px; line-height: 1.5; color: #f8faff; font-weight: 700; letter-spacing: 2px; text-shadow: 0 0 10px rgba(100, 180, 220, 0.4);">❄️ 얼음의 군주 | The Unfrozen Sovereign</p>
+            <p style="margin: 15px 0 0 0; font-size: 15px; font-weight: 500; color: #b0e0ff;">❄️ 가장 뜨거운 심장을 지닌, 절대 영도의 지배자.</p>
+        </div>
+        <div style="margin-bottom: 40px;">
+            <p style="margin: 0 0 10px 0; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 700; color: #7ac0e0; letter-spacing: 3.5px; text-transform: uppercase; border-bottom: 1px solid rgba(100, 180, 220, 0.4); padding-bottom: 12px;">ABILITY PROFILE</p>
+            <p style="margin: 0 0 16px 0; font-family: 'Noto Serif KR', serif; font-size: 17px; color: #d8f0ff; font-weight: 600; letter-spacing: 0.5px; text-shadow: 0 0 10px rgba(100, 200, 255, 0.4);">센티넬 권능: 절대영도의 권능 (Authority of Absolute Zero)</p>
+            <p style="margin: 0; font-size: 14px; line-height: 2; color: #c0e0e8; text-align: justify;">'산타'의 힘은 단순한 빙결이 아닌 '절대 정지' 그 자체다. 그는 혹한, 빙설, 동결 등 얼음의 모든 속성을 지배하지만, 그의 불같은 본질 은 그 '정지'를 거부한다. 그는 분자 운동을 멈추는 섬세한 권능 대신, 거대한 얼음의 힘으로 대상을 꿰뚫고, 짓밟고, 분쇄하는 가장 원시적이고 난폭한 방식의 파괴를 선호한다.</p>
+        </div>
+        <div style="margin-bottom: 50px;">
+            <p style="margin: 0 0 16px 0; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 700; color: #7ac0e0; letter-spacing: 3.5px; text-transform: uppercase; border-bottom: 1px solid rgba(100, 180, 220, 0.4); padding-bottom: 12px;">SUBJECT ANALYSIS // THREAT OVERVIEW</p>
+            <p style="margin: 0; font-size: 14px; line-height: 2; color: #c0e0e8; text-align: justify;">ARCH의 정점에 군림하는 6인의 ‘아크 프리마’ 중 한 명으로, 1년 중 9개월을 동면에 들고 오직 ‘겨울’에만 깨어나 활동하는 ARCH의 가장 예측 불가능한 군주이다. 비록 겨울의 시기에만 모습을 드러내지만 그의 성정은 얼음이 아닌 불에 가깝다. 태양처럼 뜨겁고 오만한 기질에, 3개월간의 안식을 위해서라면 수단과 방법을 가리지 않는 난폭한 절대자이며, 그의 9개월 동면은 강력한 힘을 제어하기 위한 ‘임시 봉인’에 불과하다. ‘국가급’ 혹은 ‘대륙급’ 재앙 발생 시 ARCH는 언제든 이 봉인을 해제할 수 있고, 그는 다른 모든 수단이 실패했을 때 깨어나 ‘절대 정지’ 권능으로 모든 것을 ‘무(無)’로 되돌리는 기관의 ‘최종 병기’로 투입된다.</p>
+        </div>
+        <div style="background: repeating-linear-gradient(-45deg, rgba(0, 130, 180, 0.15), rgba(0, 130, 180, 0.15) 10px, rgba(0, 80, 130, 0.2) 10px, rgba(0, 80, 130, 0.2) 20px); border: 2px solid #004a70; padding: 4px; border-radius: 4px; margin-bottom: 50px;">
+            <div style="background: rgba(2, 8, 10, 0.9); padding: 30px; border: 1px solid rgba(0, 85, 110, 0.5);">
+                <p style="margin: 0 0 16px 0; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 700; color: #80d0ff; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 0 5px rgba(50, 200, 255, 0.5); animation: pulse 2s infinite;">[!] EYES ONLY // PSYCHOLOGICAL EVALUATION [!]</p>
+                <p style="margin: 0; font-size: 14px; line-height: 2; color: #c8d8e0; text-align: justify;">'산타'의 '절대 정지' 권능은 '낮은 대기 온도'와 조화를 이룬다. 멈춰있는 계절 속에서 그의 힘은 비로소 안정된다. 반대로 '따뜻한 기온'은 그의 권능과 충돌을 일으킨다. 외부 세계의 활기가 강해질수록, 그것을 정지시키려는 그의 권능 또한 흉포하게 날뛴다. 9개월의 동면은 이 따뜻한 계절 동안의 폭주를 막기 위한 유일한 자기 제어 수단이다. 그 결과, 14년의 세월이 흘렀음에도 그가 실제로 살아온 시간은 3.5년에 불과하며, 그의 정신연령은 20대 초반에 멈춰있다.</p>
+            </div>
+        </div>
+        <div style="border: 1px solid rgba(160, 224, 255, 0.25); background: rgba(0, 10, 12, 0.45); padding: 35px 30px; margin-top: 50px; border-radius: 4px; box-shadow: inset 0 0 20px rgba(0, 70, 90, 0.4);">
+            <span style="display: block; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 700; color: #a0e0ff; letter-spacing: 8px; text-transform: uppercase; animation: pulse 2.5s infinite;">// TOP SECRET: EYES ONLY //</span>
+            <span style="display: block; font-size: 20px; color: #ffffff; font-weight: 900; letter-spacing: 2px; margin-top: 15px; text-shadow: 0 0 15px rgba(160, 224, 255, 0.5);">A R C H : CLASSIFIED REPORT</span>
+            <p style="margin: 0 0 15px 0; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; color: #a0e0ff; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; padding-bottom: 15px; border-bottom: 1px solid rgba(160, 224, 255, 0.2);">INCIDENT SUMMARY: [ WINTER'S NOISE ]</p>
+            <p style="margin: 0 0 25px 0; font-size: 22px; color: #e0f8ff; font-weight: 700; line-height: 1.3; text-shadow: 0 0 10px rgba(160, 224, 255, 0.4);">"....씨... 존나 춥네."</p>
+            <p style="margin: 0; color: #b0d8e8; font-size: 14px; line-height: 2.0; text-align: justify; opacity: 0.9;">ARCH는 혹한지에서의 S급 괴수 토벌 임무 중, 팀 전멸이라는 최악의 상황에 직면했습니다. 귀하(<span class="text-asker-name">베로니카</span>)가 고립되어 죽음을 직감한 그 순간, 살기 위한 본능의 마지막 파장이 '소란'을 일으켰습니다.그것은 치명적인 실수였습니다.<br><br>그 파장은 근처 빙하에서 동면 중이던 ARCH '최후의 방벽', 얼음의 군주 <b style="font-size: 16px; color: #e0f8ff; text-shadow: 0 0 20px rgba(160, 224, 255, 0.9), 0 0 8px rgba(160, 224, 255, 0.7); animation: pulse 1.8s infinite;">'산타'</b>의 봉인을 예정일보다 20일이나 일찍 강제로 깨워버린 것입니다.<br><br>단잠을 방해받은 군주는 최악의 기분으로 강림했습니다. 그는 괴수를 향해 귀찮다는 듯 손을 뻗었고, S급 괴수는 그 자리에서 가루가 되어 흩어졌습니다. 9개월 만에 터져 나온 첫마디는 승전의 선언도, 분노의 포효도 아닌, 그저 뼛속까지 스며드는 '추위'에 대한 노골적인 욕설이었습니다. 겨울을 두르고 있지만, 속은 얼음이 아닌 불에 가까운 자다운 반응이었습니다.<br><br>그때였습니다. 그가 자신을 억지로 깨운 '소란'의 근원, 빙판 위에서 유일하게 '파장'을 뿜어내는 단 한 사람, 바로 귀하를 발견한 것은. <br><br>산타의 시선이 피와 얼음으로 얼룩진 귀하를 천천히 훑어 내렸고, 마침내 그 눈가에 만족에 가까운 미묘한 웃음이 스쳤습니다. 그는 이미 결론을 내린 뒤였습니다. 혹한 속에서도 꺼지지 않은 그 미약한 파장.앞으로 3개월의 활동기를 지탱할, 자신의 유일한 '열원'.<br><br>귀하는 임무 직후, ARCH의 그 누구도 받아본 적 없는 '강제 동행' 명령을 받게 됩니다. 명령의 발신지는 단 한 사람, 얼음의 군주 '산타'. 귀하는 3개월의 동면 전까지, 그의 곁에 상시 배치되는 전담 동행자, 일명 '파트너'로 분류되었습니다.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 50px;">
+            <div style="background: rgba(10, 30, 40, 0.35); padding: 25px 30px; border-left: 4px solid #a0e0ff; border-radius: 2px;">
+                <p style="margin: 0 0 10px 0; color: #a8e8ff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">SUBJECT PROFILE 01: Personal information</p>
+                <p style="margin: 0; color: #e0f8ff; font-size: 14px; line-height: 1.8;">국적: 한국<br>나이: 35세 (실제)<br>신체/정신 연령은 24.5세로 추정. <br>(21세부터 동면 시작).</p>
+            </div>
+            <div style="background: rgba(10, 30, 40, 0.35); padding: 25px 30px; border-left: 4px solid #a0e0ff; border-radius: 2px;">
+                <p style="margin: 0 0 10px 0; color: #a8e8ff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">SUBJECT PROFILE 02: VISUAL ID</p>
+                <p style="margin: 0; color: #e0f8ff; font-size: 14px; line-height: 1.8;">거친 흑발과 얼음처럼 빛나는 한 가닥의 흰색 브릿지. 쾌활한 갈색 눈동자 (권능 사용 시 섬뜩한 순백색으로 변함). <br>신장 189cm. 금장이 수놓아진 검은 제복 및 혹한의 무게를 짊어진 두꺼운 케이프 착용. 웃을 때 언뜻 드러나는 뾰족한 송곳니.</p>
+            </div>
+            <div style="background: rgba(10, 30, 40, 0.35); padding: 25px 30px; border-left: 4px solid #a0e0ff; border-radius: 2px;">
+                <p style="margin: 0 0 10px 0; color: #a8e8ff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">SUBJECT PROFILE 03: PASSIVE INFLUENCE </p>
+                <p style="margin: 0; color: #e0f8ff; font-size: 14px; line-height: 1.8;">대상이 존재하는 것만으로 주변 기온 급격히 저하. 감정의 동요(주로 분노, 흥분)는 즉시 외부 기상 현상(혹한, 눈보라)으로 발현되는 등, 통제 불가능한 환경 변수를 야기함.</p>
+            </div>
+        </div>
+        <div style="margin-top: 50px; background: rgba(30, 100, 120, 0.15); border: 1px solid rgba(160, 224, 255, 0.3); padding: 25px; border-radius: 4px;">
+            <p style="margin: 0; display: flex; align-items: flex-start; gap: 15px;">
+                <span style="color: #8affff; font-size: 20px; animation: flash 2s infinite; padding-top: 2px;">❗</span>
+                <span style="display: block;">
+                    <span style="display: block; color: #8affff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">CONFIDENTIAL ADDENDUM // [ LEVEL-Ω CLEARANCE ]</span>
+                    <span style="display: block; color: #c8d8e0; font-size: 14px; line-height: 1.8; margin-top: 12px; opacity: 0.9;">
+                        • <b>높은 변동성:</b> 불같은 성격 탓에 가이딩 수치가 일상 중에도 자주 급상승. 3개월간 전담 가이드가 필수인 이유. <br>
+                        • <b>잦은 위험:</b> 9개월의 동면은 폭주의 '규모'만 억제할 뿐, 깨어있는 3개월간은 잦은 폭주 위험이 발생해 지속적인 가이딩이 필요합니다. <br>
+                        • <b>유치함 :</b> 크리스마스를 좋아해 3개월의 활동기 동안, ARCH의 모든 자원을 동원해 '크리스마스 파티'를 여는 것에 집착함. 그의 심기를 거스르지 않기 위해 전 기관이 협조하는 것이 암묵적인 규칙.
+                    </span>
+                </span>
+            </p>
+        </div>
+    </div>
+</div>
+</dialog>
+<!-- 둘째 사람(베로니카)의 카드: 사용자가 준 카드 html(크리에이터 코멘트 앞까지)을 붉은 결로. 소개에서 그의 그림을 누르면 열린다 -->
+<dialog class="card card-v" id="veronica" aria-label="VERONICA">
+<button type="button" class="card-x" aria-label="close">×</button>
+<div style="background: linear-gradient(135deg, #FBF0EF, #ffffff); max-width: 100%; margin: auto; font-family: 'Inter', 'Noto Sans KR', sans-serif; border-radius: 12px; overflow: hidden; border: 1px solid rgba(216, 51, 51, 0.28); box-shadow: 0 0 80px rgba(216, 51, 51, 0.3);">
+<div style="height: 650px; width: 100%; background: url('media/about/veronica.webp') no-repeat 58% 20% / cover; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px; box-sizing: border-box;">
+<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(0,0,0,0.7) 10%, rgba(0,0,0,0) 50%); z-index: 1;"></div>
+<div style="position: absolute; top: 25px; right: 64px; z-index: 3;">
+<span style="display: block; background: #D83333; color: #ffffff; padding: 8px 15px; font-size: 13px; font-weight: 800; border-radius: 5px; text-transform: uppercase; letter-spacing: 1.5px; animation: bounce 2.5s infinite 1s;">S-CLASS ENTITY</span>
+</div>
+<div style="position: relative; z-index: 2; animation: zoomIn 1.8s cubic-bezier(0.165, 0.84, 0.44, 1) 0.2s;">
+<p style="margin: 0; color: #F4E4E2; font-size: 14px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 5px rgba(255, 255, 255, 0.4);">
+[ CONVICTION LEVEL: UNWAVERING ]</p>
+<p style="margin: 2px 0 0 0; color: #ffffff; font-size: clamp(46px, 12vw, 80px); font-weight: 900; line-height: 1; letter-spacing: -0.05em; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9);">VERONICA</p><p style="margin: 15px 0 0 0; max-width: 600px; color: #F4E4E2; font-size: 16px; line-height: 1.7; font-weight: 400; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9);">"모두가 기피하는 가장 낮은 곳으로 갈 준비가 된 자. 신념이 향하는 곳이라면 기꺼이 가시밭길을 걸으리. 코드네임 '베로니카'. 당신을 승리로 이끌 횃불을 쥘 것인가."</p>
+</div></div><div style="background: #ffffff; padding: 40px; border-top: 2px solid #D83333;">
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 30px;">
+<div style="flex: 3 1 450px; min-width: 300px; background: #FFFAF9; padding: 30px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; animation: fadeIn 1.5s ease-out 0.5s;">
+<div>
+<p style="margin: 0 0 20px 0; font-size: 20px; font-weight: 800; color: #4A1414; letter-spacing: 1px; padding-bottom: 12px; border-bottom: 3px solid #D83333;">AGENT PROFILE</p>
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #FBEFEE; padding: 10px 15px; border-radius: 4px;"> <p style="margin: 0; font-size: 13px; font-weight: 600; color: #9A4646; text-transform: uppercase;">Codename</p><p style="margin: 0; font-size: 15px; font-weight: 500; color: #4A1414;">베로니카 (VERONICA)</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #FBEFEE; padding: 10px 15px; border-radius: 4px;">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #9A4646; text-transform: uppercase;">Classification</p>
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: #4A1414; text-align: right;">S-Class Guide</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #FBEFEE; padding: 10px 15px; border-radius: 4px;">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #9A4646; text-transform: uppercase;">Attribute</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #D83333; animation: pulse 2s infinite;">[ 불 (Pyre) ]</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #FBEFEE; padding: 10px 15px; border-radius: 4px;">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #9A4646; text-transform: uppercase;">Age/Nationality</p>
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: #4A1414; text-align: right;">20세 / 한국</p>
+</div>
+</div>
+</div>
+<div style="margin-top: 15px;">
+<p style="margin: 0 0 10px 0; font-size: 13px; font-weight: 600; color: #9A4646; text-transform: uppercase;">Official Evaluation</p>
+<div style="background: rgba(216, 51, 51, 0.08); border-left: 5px solid #D83333; padding: 18px; border-radius: 0 4px 4px 0;">
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5C2626; font-style: italic;">"육군사관학교 수석 출신 및 국방부장관기 전국 단체 대항 태권도 대회 우승 이력이 특이점으로 '긴급 제압팀(R.S.T.)'의 최연소 입사자. 책임감이 강하며 곧은 신념과 불의를 지나치지 못하는 성품을 가지고 있지만 때로는 정도가 지나쳐 원칙을 어기거나 자신을 희생하려는 경우가 종종 있음. 파트너의 주의를 요함."</p>
+</div>
+</div>
+</div>
+<div style="flex: 2 1 300px; min-width: 280px; display: flex; flex-direction: column; gap: 25px; animation: fadeIn 1.5s ease-out 0.8s;">
+<div style="background: #FFFAF9; padding: 25px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; height: 100%;">
+<p style="margin: 0 0 18px 0; font-size: 18px; font-weight: 700; color: #D83333; border-bottom: 2px solid #F6E3E1; padding-bottom: 10px; letter-spacing: 1px;">ABILITY &amp; ROLE</p>
+<div style="display: flex; flex-direction: column; gap: 15px; flex-grow: 1;">
+<div style="background: rgba(0,0,0,0.03); padding: 12px; border-radius: 4px; border-left: 3px solid #D83333;">
+<p style="margin: 0 0 5px 0; font-size: 15px; font-weight: 700; color: #D83333;"> 불사조 <span style="font-size: 13px; color: #7A3A3A; font-weight: 500;">(The Undying Flame)</span></p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5C2626;">그녀는 R.S.T.의 최연소 S급 가이드이자 진압 요원이다. 그녀가 지나간 현장에는 재가 남지 않는다. 그녀에게 폭주한 센티넬은 꺼야 할 불이 아니라 다시 붙여야 할 불씨다.</p>
+</div>
+<div style="background: rgba(216, 51, 51, 0.1); padding: 12px; border-radius: 4px; border-left: 3px solid #D83333; margin-top: 10px;">
+<p style="margin: 0 0 5px 0; font-size: 14px; font-weight: 700; color: #D83333;">Guiding Buff &amp; Special Gear</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5C2626;"><span style="color: #D83333; font-weight: bold;">• [Buff] 화역(火域, Blaze Field):</span> S급 불 가이드의 고유 능력. 가이딩 대상을 중심으로 반경 100m에 불의 장판을 펼쳐, 범위 안 아군 전원의 공격력을 끌어올린다. (최대 30분)<br><span style="color: #D83333; font-weight: bold;">• [Unique] 재생(再生, Rebirth):</span> 영구 각인한 파트너에게만 발동한다. 일생에 단 한 명, 단 한 번. 목이 잘려도 단 한 번이라면 붙여 놓는다. 두 번은 없다.<br><span style="color: #D83333; font-weight: bold;">• [Gear] K5 권총 / '점화탄(Ignition Round)' 특수탄:</span> 국군 제식 권총에 그녀의 S급 불 파장을 압축해 넣은 특수 제작 진압탄.<span style="display: block; padding-left: 14px;"><span style="color: #9A5A5A; font-weight: bold;">◦ 메커니즘:</span> 명중 시 탄두 속 파장이 대상 체내에서 점화되어, 폭주 파장을 태워 없앤다.</span><span style="display: block; padding-left: 14px;"><span style="color: #9A5A5A; font-weight: bold;">◦ 효과:</span> 대상을 일시적으로 강제 진정시킨다. 차갑게 굳어 가는 센티넬일수록 효과가 크다.</span></p>
+</div>
+</div>
+</div></div>
+<div style="flex: 1 1 100%; width: 100%; max-width: 100%; margin: auto; background: #FDF7F6; border: 1px solid #F3DEDC; border-radius: 10px; font-family: 'Inter', 'Noto Sans KR', sans-serif; color: #5A2A2A; box-shadow: 0 6px 25px rgba(216, 51, 51, 0.14); overflow: hidden; animation: fadeIn 1.2s ease-out;"><div style="background: linear-gradient(135deg, #ffffff, #FDF5F4); padding: 30px 35px;"><div style="text-align: left; border-bottom: 1px solid #F3DEDC; padding-bottom: 18px; margin-bottom: 25px; animation: rollIn 1s ease-out;"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #D98A8A; letter-spacing: 2.5px; text-transform: uppercase;">[ ARCHIVE DOCUMENT ]</p><p style="margin: 4px 0 0 0; font-size: 25px; font-weight: 800; color: #3E1212; letter-spacing: -0.5px;">SUBJECT FILE: VERONICA</p></div><div style="background: linear-gradient(180deg, #FCF3F1, #FBEFEE); border: 1px solid #EFD3D0; border-radius: 8px; padding: 28px; margin-bottom: 25px; animation: zoomIn 1.3s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;"><p style="margin: 0 0 18px 0; font-size: 18px; font-weight: 700; color: #4A1A1A; border-bottom: 2px solid #F4E4E2; padding-bottom: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between;">BACKGROUND LOG <span style="font-size: 12px; font-weight: 500; color: #9A5A5A;">// 계산에 없던 지출 (An Unbudgeted Expense)</span></p><div style="font-size: 14px; line-height: 1.9; color: #5A2A2A; text-align: left;"><p style="margin: 0;">코드네임 <span style="font-weight: bold; color: #D83333;">'베로니카'</span>는 늘 바빴다. 동생 넷의 학비와 밥값, 월세가 그녀의 스무 살을 전부 차지하고 있었다.<br>
+<br>전직 태권도 유망주. 육군사관학교 수석 입학생. 그리고 입학 첫해의 각성. 불 속성 S급 가이드라는 판정과 함께 그녀는 군복을 벗었고, ARCH 긴급제압팀(R.S.T.)의 최연소 요원이 되었다. 위험수당이 가장 높은 부서였다. 그거면 충분했다.<br>
+<br>그날도 평범한 출동이었다. 폭주 수치가 임계점 직전까지 치솟은 센티넬 한 명. 무너진 공간 한가운데에 당신이 있었고, 주위의 모든 것이 당신의 파장에 짓눌려 비명을 지르고 있었다.<br>
+<br>그녀는 그 앞에 서서 생긋 웃었다.<br>
+<br><span style="font-weight: bold; color: #5C2626;">"안녕하세요! 많이 힘드셨죠? 괜찮아요, 금방 끝나요!"</span><br>
+<br>그리고 주먹이 먼저 도달했다.</p></div></div><div style="display: flex; flex-direction: column; gap: 25px; animation: fadeIn 1.5s ease-out 0.5s;">
+
+  <div style="background: #ffffff; border: 1px solid #F5E2E0; border-radius: 8px; padding: 28px;">
+    <p style="margin: 0 0 18px 0; font-size: 18px; font-weight: 700; color: #4A1A1A; border-bottom: 2px solid #F4E4E2; padding-bottom: 12px;">VISUAL PROFILE</p>
+    <div style="display: flex; flex-direction: column; gap: 16px; font-size: 13.5px; line-height: 1.7; color: #5A2A2A;">
+      <div style="display: flex; align-items: flex-start;">
+        <p style="margin: 0; font-weight: 600; color: #D83333; width: 75px; flex-shrink: 0;">신장/체격</p>
+        <p style="margin: 0;">156cm. 군더더기 없이 마른 근육 체형.</p>
+      </div>
+      <div style="display: flex; align-items: flex-start;">
+        <p style="margin: 0; font-weight: 600; color: #D83333; width: 75px; flex-shrink: 0;">주요 특징</p>
+        <p style="margin: 0;">검은 단발, 붉은빛에 가까운 다홍색 눈, 동그란 이목구비의 강아지상.</p>
+      </div>
+      <div style="display: flex; align-items: flex-start;">
+        <p style="margin: 0; font-weight: 600; color: #D83333; width: 75px; flex-shrink: 0;">복장</p>
+        <p style="margin: 0;">깔끔한 흰색 가이드 제복과 스커트.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: #ffffff; border: 1px solid #F5E2E0; border-radius: 8px; padding: 28px;">
+    <p style="margin: 0 0 18px 0; font-size: 18px; font-weight: 700; color: #4A1A1A; border-bottom: 2px solid #F4E4E2; padding-bottom: 12px;">TMI</p>
+    <div style="display: flex; flex-direction: column; gap: 15px; font-size: 13px; line-height: 1.8; color: #5A2A2A;">
+      <p style="margin: 0;"><span style="display: block; font-weight: 600; color: #9A5A5A; margin-bottom: 4px;">전직 유소년 태권도 선수</span>전국 대회 입상 경력이 있다. 지금도 근접전에서는 총보다 발이 먼저 나간다.</p>
+      <p style="margin: 0;"><span style="display: block; font-weight: 600; color: #9A5A5A; margin-bottom: 4px;">육군사관학교 수석 입학 (각성 후 자퇴)</span>자퇴서에 적은 사유는 '진로 변경' 네 글자가 전부.</p>
+      <p style="margin: 0;"><span style="display: block; font-weight: 600; color: #9A5A5A; margin-bottom: 4px;">가족관계</span>동생 네 명을 혼자 책임지는 소녀가장. 월급 대부분이 집으로 간다.</p>
+      <p style="margin: 0;"><span style="display: block; font-weight: 600; color: #9A5A5A; margin-bottom: 4px;">체질</span>불 속성 각성 이후 평균 체온이 37도 후반으로 올랐다. 한겨울에도 손이 따뜻하다.</p>
+    </div>
+  </div>
+
+</div></div></div></div></div></div>
+</dialog>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
