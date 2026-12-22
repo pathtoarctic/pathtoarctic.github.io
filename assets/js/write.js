@@ -36,7 +36,9 @@ function drawTop() {
 }
 function openConnect() {
   const l = linkInfo() || {};
-  const guess = location.hostname.endsWith('.github.io') ? { owner: location.hostname.split('.')[0], repo: location.pathname.split('/').filter((p) => p && !p.includes('.'))[0] || location.hostname } : {};
+  // 내 도메인(santaloves.me)이면 이 홈의 저장소를 바로 채운다
+  const guess = /(^|\.)santaloves\.me$/.test(location.hostname) ? { owner: 'pathtoarctic', repo: 'pathtoarctic.github.io' }
+    : location.hostname.endsWith('.github.io') ? { owner: location.hostname.split('.')[0], repo: location.pathname.split('/').filter((p) => p && !p.includes('.'))[0] || location.hostname } : {};
   dlg.innerHTML = `<form method="dialog"><h2>깃허브 연결</h2>
     <p>이 홈이 들어 있는 저장소를 적어 주세요. 토큰은 깃허브로만 보내고 다른 곳에는 보내지 않아요.</p>
     <label>깃허브 아이디<input name="owner" required autocomplete="off" value="${esc(l.owner || guess.owner || '')}"></label>
