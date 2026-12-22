@@ -72,6 +72,16 @@ export function mountMusic() {
     progress();
   });
 
+  // 화면을 처음 누르면 노래가 흐른다(브라우저는 누르기 전엔 소리를 못 내게 한다). 한 번만, 재생 칸을 먼저 만졌으면 그대로 둔다
+  // 아이폰은 빈 곳을 누르면 click을 안 보내서 손가락을 뗀 순간(touchend·pointerup)에 받는다
+  let first = true;
+  const kick = (e) => {
+    if (!first || !list.length) return;
+    first = false;
+    if (!playing && !el.contains(e.target)) play();
+  };
+  for (const ev of ['touchend', 'pointerup']) addEventListener(ev, kick, { passive: true });
+
   fetch('content/site.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((s) => {
     list = (Array.isArray(s.music) ? s.music : []).filter((t) => t && t.title && (t.src || t.youtube));
     if (list.length) show();
