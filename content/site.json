@@ -37,7 +37,18 @@
       "caption": "[SANTA] 그러니까 대답해. 가지 말고 여기 있어, 내 옆에."
     }
   ],
-  "banners": [],
+  "banners": [
+    {
+      "title": "영원의 형태",
+      "url": "https://evig.tistory.com/",
+      "image": "https://tistory1.daumcdn.net/tistory/9134542/skin/images/evig.png"
+    },
+    {
+      "title": "수취인 불명",
+      "url": "https://blind-letter.tistory.com",
+      "image": "https://tistory1.daumcdn.net/tistory/8911850/skin/images/blindletter.png"
+    }
+  ],
   "myBanner": {
     "image": ""
   },
