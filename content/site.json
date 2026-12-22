@@ -92,6 +92,21 @@
       "title": "enharmonic",
       "url": "https://fermata.my/mio/",
       "image": "https://fermata.my/mio/banner.gif"
+    },
+    {
+      "title": "nekoloversclub",
+      "url": "https://www.nekoloves.me",
+      "image": "https://club.purewith.me/banner/neko.webp"
+    },
+    {
+      "title": "ねこベーシスト",
+      "url": "https://www.sakairitsu.love",
+      "image": "https://club.purewith.me/banner/ritsu.webp"
+    },
+    {
+      "title": "恋情不覚",
+      "url": "https://www.hanya.love",
+      "image": "https://club.purewith.me/banner/hanya.webp"
     }
   ],
   "myBanner": {
