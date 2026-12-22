@@ -24,8 +24,14 @@
   "gallery": [
     {
       "image": "media/img/mxxza9t4.webp",
-      "title": "",
+      "title": "볼찌부",
       "w": 1628,
+      "h": 1216
+    },
+    {
+      "image": "media/img/mxxze7ow.webp",
+      "title": "웨딩",
+      "w": 1668,
       "h": 1216
     }
   ],
