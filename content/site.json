@@ -21,7 +21,14 @@
     "image": "media/about/pair.webp",
     "mini": "media/about/hands.webp"
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "media/img/mxxza9t4.webp",
+      "title": "",
+      "w": 1628,
+      "h": 1216
+    }
+  ],
   "banners": [],
   "myBanner": {
     "image": ""
