@@ -20,6 +20,10 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const dogs = makeDogs();
 const pet = mountPet(dogs);
 mountMusic();
+
+// 사진은 받아 가지 못하게: 그림(사진·캔버스·영상, 글 안 그림까지) 위에서 오른쪽 클릭과 끌기를 막는다. 글자는 그대로 고를 수 있다
+const isPic = (e) => e.composedPath().some((n) => n instanceof Element && (/^(img|canvas|video|picture)$/i.test(n.tagName) || n.matches('.gal,.gv,.po-fr,.card')));
+for (const ev of ['contextmenu', 'dragstart']) document.addEventListener(ev, (e) => { if (isPic(e)) e.preventDefault(); }, true);
 let W = 0, H = 0, KEY = '', S = 1, flakes = [], sparks = [], deco = null;
 
 // 창 칸 자리를 잰다(캔버스 픽셀)

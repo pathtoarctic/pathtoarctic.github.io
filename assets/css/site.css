@@ -16,6 +16,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
+/* 사진은 받아 가지 못하게: 끌기·길게 누르기(휴대폰 저장 메뉴)·고르기를 막는다. 오른쪽 클릭은 app.js가 막는다 */
+img,canvas,video{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 body{background:#e3e9f4;color:var(--ink);font:400 15px/1.7 var(--kr);-webkit-font-smoothing:antialiased;overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
