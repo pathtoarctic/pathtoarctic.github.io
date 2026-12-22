@@ -174,7 +174,13 @@ const room = document.getElementById('room');
 addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') document.body.style.cursor = !cards.some((c) => c.open) && !room.open && !e.target.closest?.('.pet') && dogAt(dogs, e.clientX * S, e.clientY * S) ? 'pointer' : ''; });
 
 // 강아지를 누르면 이름표. 눈밭(글자·단추가 아닌 곳)을 누르면 두 마리가 그리로. 우표가 펼쳐져 있거나 이름표가 떠 있으면 먼저 닫기만 한다
-addEventListener('click', (e) => {
+// 아이폰은 글자·단추가 아닌 빈 곳을 누르면 click을 보내지 않아서, 손가락(마우스)을 뗀 순간에 받는다. 끌거나 오래 누른 건 누른 걸로 치지 않는다
+const press = {};
+addEventListener('pointerdown', (e) => { press.d = e.isPrimary && e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; });
+addEventListener('pointercancel', () => { press.d = null; });
+addEventListener('pointerup', (e) => {
+  const d = press.d; press.d = null;
+  if (!d || d.id !== e.pointerId || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || e.timeStamp - d.t > 700) return;
   if (e.target.closest?.('a,button,input,textarea,select,label,.post,.player,dialog,.pet')) return;
   if (post.classList.contains('open')) { openPost(false); return; }
   const k = dogAt(dogs, e.clientX * S, e.clientY * S);

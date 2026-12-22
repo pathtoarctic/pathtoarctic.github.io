@@ -359,7 +359,9 @@ button.po-fr:hover{translate:0 -3px}
 .lt-read::backdrop{background:rgba(34,52,90,.28)}
 .lt-sheet{position:relative;max-height:calc(100dvh - 48px);overflow:auto;padding:30px 30px 34px;background:#fff;box-shadow:0 22px 60px rgba(40,70,120,.25);
   --text:#22345a;--mid:#6a7ea5;--line:rgba(43,74,132,.2)}
-.lt-x{top:12px;right:12px;box-shadow:none;background:transparent}
+/* 닫기 단추는 종이 밖, 창 오른쪽 위에 붙어서 글을 내려도 그 자리에 있다(폰의 .rm-x 위치에 밀리지 않게 두 겹으로 고른다) */
+.lt-read .lt-x{top:10px;right:24px;box-shadow:none;background:#fff}
+@media (max-width:640px){ .lt-read .lt-x{top:8px;right:8px} }
 .lt-rf{margin:0;font:400 10px/1 var(--mono);letter-spacing:.2em;color:var(--mid)}
 .lt-rn{margin:8px 0 0;font:700 28px/1.1 "DM Serif Display","Gowun Batang",serif;font-synthesis:none;color:var(--ink)}
 .lt-rd{margin:8px 0 18px;font:400 11px var(--mono);letter-spacing:.1em;color:var(--mid)}

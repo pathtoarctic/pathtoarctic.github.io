@@ -141,7 +141,7 @@ const V = {
         <p class="lt-msg" role="status" aria-live="polite"></p></form>
       <section aria-labelledby="lt-k"><h2 class="rm-k" id="lt-k"><span aria-hidden="true">mailbox</span><span class="sr">받은 편지</span><small class="lt-n">0</small></h2>
         <ul class="lt-box" id="lt-box"></ul>${on ? '' : '<p class="rm-none lt-off">아직 우체통이 이어지지 않았어요. 보낸 편지는 이 화면에만 잠깐 보이고 남지 않아요.</p>'}</section>
-      <dialog class="lt-read" aria-labelledby="lt-rn"><div class="lt-sheet"><button type="button" class="rm-x lt-x" aria-label="닫기">×</button><p class="lt-rf" aria-hidden="true">from</p><h2 class="lt-rn" id="lt-rn"></h2><p class="lt-rd"></p><div class="lt-rb"></div></div></dialog>`);
+      <dialog class="lt-read" aria-labelledby="lt-rn"><button type="button" class="rm-x lt-x" aria-label="닫기">×</button><div class="lt-sheet"><p class="lt-rf" aria-hidden="true">from</p><h2 class="lt-rn" id="lt-rn"></h2><p class="lt-rd"></p><div class="lt-rb"></div></div></dialog>`);
   },
 };
 
