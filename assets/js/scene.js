@@ -58,6 +58,42 @@ function spray(g, cx, cy, rad, n, R, r0, col = 'rgba(255,255,255,.95)') {
     g.beginPath(); g.arc(cx + Math.cos(t) * d, cy + Math.sin(t) * d, r0 * (0.35 + R() * 1.1), 0, TAU); g.fill();
   }
 }
+// 흐리게 그리기. 아이폰 사파리는 캔버스 filter가 없어서 번져야 할 빛이 또렷한 원으로 찍힌다 → 그럴 땐 작은 판에서 직접 번지게 해 늘려 그린다
+let blurOK;
+function canBlur() {
+  if (blurOK === undefined) {
+    const c = document.createElement('canvas'); c.width = c.height = 16;
+    const g = c.getContext('2d'); g.filter = 'blur(3px)'; g.fillRect(6, 6, 4, 4);
+    blurOK = g.getImageData(3, 8, 1, 1).data[3] > 0;
+  }
+  return blurOK;
+}
+function drawSoft(g, src, px) {
+  if (canBlur()) { g.save(); g.filter = `blur(${px.toFixed(1)}px)`; g.drawImage(src, 0, 0); g.restore(); return; }
+  const sg = 2, k = Math.max(1, px / sg), W = src.width, H = src.height, w = Math.ceil(W / k), h = Math.ceil(H / k), n = Math.ceil(sg * 3);
+  // 한 번에 확 줄이면 거칠어서 반씩 줄인다
+  let a = src;
+  while (a.width / 2 > w) { const b = document.createElement('canvas'); b.width = Math.ceil(a.width / 2); b.height = Math.ceil(a.height / 2); const bg = b.getContext('2d'); bg.imageSmoothingQuality = 'high'; bg.drawImage(a, 0, 0, b.width, b.height); a = b; }
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high'; cg.drawImage(a, 0, 0, w, h);
+  const img = cg.getImageData(0, 0, w, h), d = img.data, K = [];
+  let sum = 0; for (let i = -n; i <= n; i++) { const v = Math.exp(-(i * i) / (2 * sg * sg)); K.push(v); sum += v; }
+  // 색은 투명도를 곱해 두고 섞는다(가장자리가 검어지지 않게). 가로 한 번, 세로 한 번
+  let A = new Float32Array(d.length), B = new Float32Array(d.length);
+  for (let i = 0; i < d.length; i += 4) { const al = d[i + 3] / 255; A[i] = d[i] * al; A[i + 1] = d[i + 1] * al; A[i + 2] = d[i + 2] * al; A[i + 3] = d[i + 3]; }
+  for (const [len, lines, st, ln] of [[w, h, 4, w * 4], [h, w, w * 4, 4]]) {
+    B.fill(0);
+    for (let y = 0; y < lines; y++) for (let x = 0; x < len; x++) for (let j = -n; j <= n; j++) {
+      const q = x + j; if (q < 0 || q >= len) continue;
+      const o = y * ln + x * st, p = y * ln + q * st, v = K[j + n] / sum;
+      B[o] += A[p] * v; B[o + 1] += A[p + 1] * v; B[o + 2] += A[p + 2] * v; B[o + 3] += A[p + 3] * v;
+    }
+    [A, B] = [B, A];
+  }
+  for (let i = 0; i < d.length; i += 4) { const al = A[i + 3] / 255; d[i] = al ? A[i] / al : 0; d[i + 1] = al ? A[i + 1] / al : 0; d[i + 2] = al ? A[i + 2] / al : 0; d[i + 3] = A[i + 3]; }
+  cg.putImageData(img, 0, 0);
+  g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, w, h, 0, 0, w * k, h * k); g.restore();
+}
 function grain(g, W, H, amt, seed) {
   const img = g.getImageData(0, 0, W, H), d = img.data, N = rng(seed);
   for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const n = (N() - 0.5) * amt; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
@@ -150,7 +186,7 @@ function brush(g, W, H, R, u, n, a) {
     const ex = x + Math.cos(ang) * L, ey = y + Math.sin(ang) * L, bend = (R() - 0.5) * L * 0.5;
     b.beginPath(); b.moveTo(x, y); b.quadraticCurveTo((x + ex) / 2 - Math.sin(ang) * bend, (y + ey) / 2 + Math.cos(ang) * bend, ex, ey); b.stroke();
   }
-  g.save(); g.filter = `blur(${(0.7 * u).toFixed(1)}px)`; g.drawImage(c, 0, 0); g.restore();
+  drawSoft(g, c, 0.7 * u);
 }
 
 /** 마당(m) ↔ 화면(캔버스 픽셀). 강아지도 이걸로 원근을 맞춘다 */
@@ -236,7 +272,7 @@ export function paintScene(c, s = 1) {
   const hz = document.createElement('canvas'); hz.width = W; hz.height = H;
   const hg = hz.getContext('2d'); hg.fillStyle = P.haze;
   for (const [x, y, rx, ry] of [[0.8, 0.18, 0.16, 0.06], [0.2, 0.62, 0.14, 0.05], [0.55, 0.36, 0.1, 0.04], [0.38, 0.86, 0.18, 0.05], [0.92, 0.7, 0.1, 0.06]]) { hg.beginPath(); hg.ellipse(x * W, y * H, rx * W, ry * H, -0.35, 0, TAU); hg.fill(); }
-  g.save(); g.filter = `blur(${7 * u}px)`; g.drawImage(hz, 0, 0); g.restore();
+  drawSoft(g, hz, 7 * u);
 
   grain(g, W, H, 7, 77);
 }
