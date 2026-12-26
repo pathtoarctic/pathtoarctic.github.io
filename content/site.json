@@ -127,6 +127,16 @@
       "title": "P2U",
       "url": "https://pureloves.me/",
       "image": "https://pureloves.me/p2u-1.gif"
+    },
+    {
+      "title": "Secret.",
+      "url": "https://yejun.co",
+      "image": "media/banner/secret.jpg"
+    },
+    {
+      "title": "Pl(uto)²pia",
+      "url": "https://yejun.partners",
+      "image": "media/banner/plutopia.webp"
     }
   ],
   "myBanner": {
